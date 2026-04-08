@@ -47,7 +47,9 @@ export default function Header() {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className="relative text-sm font-medium text-vecta-text hover:text-vecta-dark transition-colors py-1 group"
+                  className={`relative text-sm font-medium transition-colors py-1 group ${
+                    scrolled ? 'text-vecta-text hover:text-vecta-dark' : 'text-white/90 hover:text-white'
+                  }`}
                 >
                   {link.label}
                   <span
@@ -71,7 +73,7 @@ export default function Header() {
 
             {/* Mobile toggle */}
             <button
-              className="md:hidden p-2 text-vecta-dark"
+              className={`md:hidden p-2 transition-colors ${scrolled ? 'text-vecta-dark' : 'text-white'}`}
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
             >
